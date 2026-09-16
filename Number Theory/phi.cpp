@@ -27,3 +27,25 @@ void phi_1_to_n(int n) {
         }
     }
 }
+
+\\Function to calculate Power tower of a vector of integers modulo m using Euler Totient function in o(log n) time complexity
+int qpow(int b, int e, int m) {
+    int res = 1;
+    for (; e; e /= 2) {
+        if (e & 1) {
+            res = (__int128)res * b;
+            if (res >= m) res = res % m + m;
+        }
+        b = (__int128)b * b;
+        if (b >= m) b = b % m + m;
+    }
+    return res;
+}
+
+int power_tower(vector<int>& v, int idx, int m) {
+    if (m == 1) return 1;
+    if (idx == sz(v)) return 1;
+
+    int e = power_tower(v, idx + 1, phi[m]);
+    return qpow(v[idx], e, m);
+}
