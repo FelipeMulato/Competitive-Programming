@@ -7,9 +7,18 @@
  * Space Complexity: O(N).
  */
 int n, m;
+int curr_l = 0, curr_r = -1;
 vector<ll> dp_before, dp_cur;
 ll C(int i, int j){
     // Cost of [i,j], 0-indexed, inclusive
+
+    // Two Pointers trick (remove if not needed)
+    while(curr_l>i){curr_l--;cost+=add(curr_l);}
+    while(curr_r<j){curr_r++;cost+=add(curr_r);}
+
+    while(curr_l<i){cost+=remove(curr_l);curr_l++;}
+    while(curr_r>j){cost+=remove(curr_r);curr_r--;}
+
 }
 
 // compute dp_cur[l], ... dp_cur[r] (inclusive)
