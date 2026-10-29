@@ -32,7 +32,7 @@ vector<int> suffixArray(string s){
     }
     return vector<int>(begin(sf)+1, end(sf));
 }
-\\ return the LCP array for a given string and its suffix array. The LCP array `lcp`, where `lcp[i]` represents the length of the longest common prefix between the i-th and (i-1)-th lexicographically smallest suffixes of `s`.
+/** return the LCP array for a given string and its suffix array. The LCP array `lcp`, where `lcp[i]` represents the length of the longest common prefix between the i-th and (i-1)-th lexicographically smallest suffixes of `s`.
  * Time Complexity: O(n) - where n is the length of the string.
  * 
  */
@@ -48,4 +48,31 @@ vector<int> LCP(string &s, vector<int> &sf){
         lcp[pof[i]] = k;
     }
     return lcp;
+}
+
+
+// Retorna [l, r): intervalo na suffix array dos sufixos
+// que comecam com pat.
+// Posicoes das ocorrencias em s: sf[l], ..., sf[r-1].
+// Quantidade de ocorrencias: r-l. Se l == r, nao ocorre.
+// Tempo: O(|pat| * log |s|). Espaco extra: O(1).
+pair<int, int> suffixSearch(string_view s, const vector<int> &sf,
+                           string_view pat) {
+    int n = sf.size();
+
+    auto bound = [&](bool upper) {
+        int l = 0, r = n;
+        while (l < r) {
+            int m = l + (r - l) / 2;
+            int cmp = s.substr(sf[m], pat.size()).compare(pat);
+
+            if (cmp < 0 || (upper && cmp == 0))
+                l = m + 1;
+            else
+                r = m;
+        }
+        return l;
+    };
+
+    return {bound(false), bound(true)};
 }
