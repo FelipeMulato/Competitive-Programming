@@ -1,40 +1,61 @@
-// Pi Array (Prefix Function for KMP)
+// Prefix tree: parent[i] = pi[i-1], root = 0.
+// Proper borders: ancestors excluding itself and root.
+// Prefix occurrences: subtree size.
+// Minimum period: p = n - pi[n-1].
+// Exact repetition: n % p == 0.
+// Common prefix-suffix length: LCA in prefix tree.
 
-// p[i] stores the length of the longest proper prefix of the substring s[0...i] 
-// that is also a suffix of this substring.
-//
-// Time Complexity: O(N)
-// Space Complexity: O(N)
+vector<int> prefix_function( string& s) {
+    int n = s.size();
+    vector<int> pi(n);
 
+    for (int i = 1; i < n; i++) {
+        int j = pi[i - 1];
 
-// To use kmp, we only need to find prefix function of both the pattern and the text. Then we can find all the occurrences of the pattern in the text in O(N) time complexity.
-vector<int> Pi(string &s) {
-    int n = (int) s.size();
-    vector<int> p(n, 0);
+        while (j && s[i] != s[j])
+            j = pi[j - 1];
 
-    for (int i = 1, j = 0; i < n; i++) {
-        while(j > 0 and s[j] != s[i]) j = p[j-1];
-        if (s[j] == s[i]) j++;
-        p[i] = j;
+        j += (s[i] == s[j]);
+        pi[i] = j;
     }
 
-    return p;
+    return pi;
 }
-\\ Automaton for KMP
+vector<int> kmp(string& s,  string& p) {
+    auto pi = prefix_function(p);
+    vector<int> occ;
+    int m = p.size(), j = 0;
 
-vector<vector<int>> automato(string s){
-  s+='#';
-  vector<int> pi =  Pi(s);
-  int n = s.size();
-  vector<vector<int>> aut(n,vector<int>(26,0));
-  for(int i=0;i<n;i++){
-    for(int c=0;c<26;c++){
-      if (i > 0 && 'a' + c != s[i])
-          aut[i][c] = aut[pi[i-1]][c];
-      else
-          aut[i][c] = i + ('a' + c == s[i]);
+    for (int i = 0; i < (int)s.size(); i++) {
+        while (j && s[i] != p[j])
+            j = pi[j - 1];
+
+        j += (s[i] == p[j]);
+
+        if (j == m) {
+            occ.push_back(i - m + 1);
+            j = pi[j - 1];
+        }
     }
-  }
-  
-  return aut;
+
+    return occ;
+}
+
+vector<array<int, 26>> automaton(string& p) {
+    int m = p.size();
+    auto pi = prefix_function(p);
+    vector<array<int, 26>> aut(m + 1);
+
+    for (int i = 0; i <= m; i++) {
+        for (int c = 0; c < 26; c++) {
+            if (i < m && p[i] == 'a' + c)
+                aut[i][c] = i + 1;
+            else if (i == 0)
+                aut[i][c] = 0;
+            else
+                aut[i][c] = aut[pi[i - 1]][c];
+        }
+    }
+
+    return aut;
 }
