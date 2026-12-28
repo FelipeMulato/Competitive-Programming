@@ -1,0 +1,491 @@
+
+\section{Probability and Expected Value}
+
+\subsection{Linearity of Expectation}
+
+Linearity holds even without independence:
+\[
+E\left[\sum_i c_iX_i\right]
+=\sum_i c_iE[X_i].
+\]
+
+For an indicator $I_A=[A]$:
+\[
+E[I_A]=P(A).
+\]
+
+For weighted contributions:
+\[
+X=\sum_i w_iI_i
+\implies E[X]=\sum_i w_iP(A_i).
+\]
+
+\subsection{Uniform Random Subsets}
+
+Selecting exactly $k$ elements among $n$,
+the probability that $r$ fixed distinct elements
+are selected is:
+\[
+P=\frac{\binom{n-r}{k-r}}{\binom nk}
+=\frac{(k)_r}{(n)_r},
+\]
+where $(x)_r=x(x-1)\cdots(x-r+1)$.
+
+If $r>k$, the probability is zero.
+
+Probability of avoiding a fixed subset of size $s$:
+\[
+P=\frac{\binom{n-s}{k}}{\binom nk}.
+\]
+
+\subsection{Relative Order Symmetry}
+
+In a uniform random permutation, the relative order
+of any fixed subset of $k$ elements is uniform.
+
+\[
+P(\text{specific relative order})=\frac1{k!}.
+\]
+
+\[
+P(\text{specific element is first})=\frac1k.
+\]
+
+For disjoint sets $A,B$, with sizes $a,b$:
+\[
+P(A\text{ entirely before }B)
+=\frac{a!b!}{(a+b)!}.
+\]
+
+A vertex preceding all its neighbors:
+\[
+P(A_v)=\frac1{d(v)+1}.
+\]
+
+For distinct nonadjacent vertices $u,v$, let
+$a=d(u)$, $b=d(v)$ and
+$c=|N(u)\cap N(v)|$:
+\[
+P(A_u\cap A_v)=
+\frac{a+b+2}
+{(a+1)(b+1)(a+b-c+2)}.
+\]
+
+For adjacent vertices, this probability is zero.
+
+\subsection{Maximum and Minimum}
+
+For an integer random variable $M$, let
+$F(x)=P(M\leq x)$:
+\[
+E[M]=\sum_x x(F(x)-F(x-1)).
+\]
+
+For a sorted array $a_1\leq\cdots\leq a_n$
+and a uniform subset of size $k$:
+\[
+P(i\text{ is the maximum index})
+=\frac{\binom{i-1}{k-1}}{\binom nk}.
+\]
+
+\[
+P(i\text{ is the minimum index})
+=\frac{\binom{n-i}{k-1}}{\binom nk}.
+\]
+
+\[
+E[\max]=
+\frac{\sum_{i=k}^n a_i\binom{i-1}{k-1}}
+{\binom nk}.
+\]
+
+Fix indices instead of values to handle ties.
+
+\subsection{Tree Contributions}
+
+Removing an edge $e$ splits the tree into
+components of sizes $s$ and $n-s$.
+
+For a uniform subset of size $k\geq 1$,
+the probability that $e$ belongs to its
+minimal connecting subtree is:
+\[
+P_e=1-
+\frac{\binom{s}{k}+\binom{n-s}{k}}
+{\binom nk}.
+\]
+
+Expected weight of the connecting subtree:
+\[
+E[X]=\sum_e w_eP_e.
+\]
+
+Sum of distances over all unordered vertex pairs:
+\[
+\sum_{u<v}d(u,v)=\sum_e w_es(n-s).
+\]
+
+\subsection{Modular Expected Value}
+
+For prime $P$:
+\[
+\frac ab\equiv ab^{P-2}\pmod P,
+\qquad b\not\equiv0\pmod P.
+\]
+
+Consecutive modular inverses, for $1<i<P$:
+\[
+\operatorname{inv}[i]=
+-\left\lfloor\frac Pi\right\rfloor
+\operatorname{inv}[P\bmod i]\pmod P.
+\]
+
+Infinite series must first be evaluated over
+the reals before modular conversion.
+
+\subsection{Second Moment}
+
+For $X=\sum_i w_iI_i$, since $I_i^2=I_i$:
+\[
+E[X^2]=\sum_i w_i^2P(A_i)
++2\sum_{i<j}w_iw_jP(A_i\cap A_j).
+\]
+
+For $X=c+\sum_i I_i$:
+\[
+E[X^2]=c^2+(2c+1)\sum_iP(A_i)
++2\sum_{i<j}P(A_i\cap A_j).
+\]
+
+If most pairs are independent, let
+$p_i=P(A_i)$ and $D$ be the set of
+dependent unordered pairs:
+\[
+\begin{aligned}
+E[X^2]={}&\sum_i p_i+
+\left(\sum_i p_i\right)^2-\sum_i p_i^2\\
+&+2\sum_{(i,j)\in D}
+(P(A_i\cap A_j)-p_ip_j).
+\end{aligned}
+\]
+Here $X=\sum_i I_i$.
+
+\subsection{Variance and Covariance}
+
+\[
+\operatorname{Var}(X)=E[X^2]-E[X]^2.
+\]
+
+\[
+\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y].
+\]
+
+\[
+\operatorname{Var}(I_A)=P(A)(1-P(A)).
+\]
+
+\[
+\operatorname{Cov}(I_A,I_B)
+=P(A\cap B)-P(A)P(B).
+\]
+
+\[
+\begin{aligned}
+\operatorname{Var}\left(\sum_iX_i\right)
+={}&\sum_i\operatorname{Var}(X_i)\\
+&+2\sum_{i<j}\operatorname{Cov}(X_i,X_j).
+\end{aligned}
+\]
+
+\subsection{Factorial Moments}
+
+Falling factorial:
+\[
+(X)_r=X(X-1)\cdots(X-r+1).
+\]
+
+\[
+(X)_0=1,\qquad (X)_r=r!\binom Xr.
+\]
+
+For $X=\sum_i I_i$:
+\[
+E[(X)_r]=
+r!\sum_{i_1<\cdots<i_r}
+P(A_{i_1}\cap\cdots\cap A_{i_r}).
+\]
+
+If every subset of $r$ distinct events
+has the same joint probability $q_r$:
+\[
+E[(X)_r]=(n)_rq_r.
+\]
+
+Independent events with equal probability $p$:
+\[
+E[(X)_r]=(n)_rp^r.
+\]
+
+Hypergeometric distribution:
+select $k$ elements among $n$, of which $m$
+are special. Let $X$ count selected special elements:
+\[
+E[(X)_r]=\frac{(m)_r(k)_r}{(n)_r}.
+\]
+
+For independent uniform subsets $A,B$ of sizes
+$a,b$ in a universe of size $n$, let $X=|A\cap B|$:
+\[
+E[(X)_r]=\frac{(a)_r(b)_r}{(n)_r}.
+\]
+
+Writing $F_r=E[(X)_r]$:
+\[
+F_0=1,\qquad
+F_{r+1}=F_r\frac{(a-r)(b-r)}{n-r}.
+\]
+
+Apply the recurrence only for $r<\min(a,b)$.
+Higher moments are zero.
+
+\subsection{Stirling Numbers of the Second Kind}
+
+$S(n,k)$ counts partitions of $n$ distinct
+elements into $k$ nonempty unlabeled sets.
+
+\[
+S(n,k)=S(n-1,k-1)+kS(n-1,k).
+\]
+
+\[
+S(0,0)=1,\qquad S(n,0)=0\quad(n>0).
+\]
+
+Conversion between ordinary and factorial moments:
+\[
+X^K=\sum_{r=0}^K S(K,r)(X)_r.
+\]
+
+\[
+E[X^K]=\sum_{r=0}^K S(K,r)E[(X)_r].
+\]
+
+Useful identities:
+\[
+\begin{aligned}
+X^2&=(X)_1+(X)_2,\\
+X^3&=(X)_1+3(X)_2+(X)_3,\\
+X^4&=(X)_1+7(X)_2+6(X)_3+(X)_4.
+\end{aligned}
+\]
+
+Closed formula:
+\[
+S(n,k)=\frac1{k!}
+\sum_{i=0}^k(-1)^{k-i}\binom ki i^n.
+\]
+
+\subsection{Expected Value DP}
+
+Let $E(s)$ be the expected remaining cost.
+For transition probability $p_{s,t}$
+and deterministic transition cost $c_{s,t}$:
+\[
+E(s)=\sum_t p_{s,t}(c_{s,t}+E(t)).
+\]
+
+For unit costs:
+\[
+E(s)=1+\sum_t p_{s,t}E(t).
+\]
+
+Terminal states have expected remaining cost zero.
+
+\subsection{Self-Loop Elimination}
+
+Let $q=p_{s,s}$:
+\[
+E(s)=
+\frac{1+\sum_{t\neq s}p_{s,t}E(t)}
+{1-q}.
+\]
+
+Expected number of steps before leaving:
+\[
+E[T]=\frac1{1-q}.
+\]
+
+Conditional transition probability:
+\[
+P(s\to t\mid\text{leave})
+=\frac{p_{s,t}}{1-q}.
+\]
+
+Requires $q<1$ over the reals and invertible
+denominators under modular arithmetic.
+
+\subsection{DP with Multiple Moments}
+
+Let $L_s$ be the remaining number of operations:
+\[
+F(s)=E[L_s],\qquad G(s)=E[L_s^2].
+\]
+
+For unit costs:
+\[
+F(s)=1+\sum_t p_{s,t}F(t).
+\]
+
+\[
+G(s)=2F(s)-1+\sum_t p_{s,t}G(t).
+\]
+
+With self-loop probability $q$:
+\[
+F(s)=
+\frac{1+\sum_{t\neq s}p_{s,t}F(t)}{1-q}.
+\]
+
+\[
+G(s)=
+\frac{2F(s)-1+\sum_{t\neq s}p_{s,t}G(t)}
+{1-q}.
+\]
+
+Compute $F(s)$ before $G(s)$.
+
+For arbitrary deterministic transition costs:
+\[
+G(s)=\sum_t p_{s,t}
+(c_{s,t}^2+2c_{s,t}F(t)+G(t)).
+\]
+
+Higher moments, for unit costs:
+\[
+M_r(s)=\sum_t p_{s,t}
+\sum_{j=0}^r\binom rj M_j(t),
+\]
+where $M_r(s)=E[L_s^r]$ and $M_0(s)=1$.
+
+Compute moments in increasing order,
+eliminating self-loops at each order.
+
+\subsection{Affine DP}
+
+When all states depend on one unknown $X$,
+maintain:
+\[
+E_i=A_iX+B_i.
+\]
+
+For the recurrence:
+\[
+E_i=1+p_iE_{i+1}+q_iE_i+r_iX,
+\]
+
+the coefficients satisfy:
+\[
+A_i=\frac{p_iA_{i+1}+r_i}{1-q_i}.
+\]
+
+\[
+B_i=\frac{1+p_iB_{i+1}}{1-q_i}.
+\]
+
+For terminal state $n$:
+\[
+A_n=B_n=0.
+\]
+
+If $X=E_1$:
+\[
+X=A_1X+B_1
+\implies X=\frac{B_1}{1-A_1}.
+\]
+
+This avoids binary search and Gaussian elimination.
+
+\subsection{Infinite Geometric Series}
+
+For $|q|<1$:
+\[
+\sum_{i=0}^{\infty}q^i=\frac1{1-q}.
+\]
+
+\[
+\sum_{i=0}^{\infty}iq^i=\frac{q}{(1-q)^2}.
+\]
+
+\[
+\sum_{i=0}^{\infty}i^2q^i
+=\frac{q(1+q)}{(1-q)^3}.
+\]
+
+\[
+\sum_{i=0}^{\infty}i^3q^i
+=\frac{q(1+4q+q^2)}{(1-q)^4}.
+\]
+
+General recurrence:
+\[
+S_{k+1}(q)=q\frac{d}{dq}S_k(q).
+\]
+
+\subsection{Geometric Distribution}
+
+Let $T$ be the number of attempts until
+the first success, with probability $p$.
+Set $q=1-p$, with $p>0$.
+
+\[
+P(T=t)=pq^{t-1},\qquad t\geq1.
+\]
+
+\[
+E[T]=\frac1p.
+\]
+
+\[
+E[T^2]=\frac{2-p}{p^2}.
+\]
+
+\[
+\operatorname{Var}(T)=\frac{1-p}{p^2}.
+\]
+
+Probability of reaching $i$ failures:
+\[
+P(T>i)=q^i.
+\]
+
+Probability of stopping after exactly $i$ failures:
+\[
+P(T=i+1)=pq^i.
+\]
+
+For accumulated reward $f(i)$ at the $i$-th failure:
+\[
+E[X]=\sum_{i=1}^{\infty}f(i)q^i.
+\]
+
+\subsection{Problem-Solving Checklist}
+
+\begin{itemize}
+    \item Fix the contributing object instead of
+          enumerating random configurations.
+    \item Ignore irrelevant elements in random
+          permutations.
+    \item Separate independent and dependent pairs.
+    \item Group configurations with equal
+          joint probabilities.
+    \item Count a difficult category by its complement.
+    \item Use factorial moments for high powers.
+    \item Group interchangeable objects into DP states.
+    \item Find a strictly monotonic state potential.
+    \item Eliminate self-loops algebraically.
+    \item Maintain lower moments before higher ones.
+    \item Preserve unknown values as affine expressions.
+    \item Evaluate infinite tails exactly.
+    \item Never replace a random variable by its
+          expectation inside a nonlinear function.
+\end{itemize}
